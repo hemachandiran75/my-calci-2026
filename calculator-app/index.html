@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calci - Premium Multi-Mode Calculator</title>
+  <meta name="description" content="A state-of-the-art online calculator featuring standard, scientific, and unit conversion modes with dynamic glassmorphic design.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <div class="background-decorations">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-glow"></div>
+        <span class="brand-name">CALCI</span>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Mode Switcher Tabs -->
+        <nav class="mode-tabs" role="tablist" aria-label="Calculator Modes">
+          <button role="tab" aria-selected="true" data-mode="standard" class="tab-btn active">
+            <i data-lucide="layout-grid"></i>
+            <span>Standard</span>
+          </button>
+          <button role="tab" aria-selected="false" data-mode="scientific" class="tab-btn">
+            <i data-lucide="binary"></i>
+            <span>Sci-Calc</span>
+          </button>
+          <button role="tab" aria-selected="false" data-mode="converter" class="tab-btn">
+            <i data-lucide="refresh-cw"></i>
+            <span>Converter</span>
+          </button>
+        </nav>
+
+        <!-- History Button -->
+        <button id="toggle-history-btn" class="control-btn" aria-label="Toggle History" title="History">
+          <i data-lucide="history"></i>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle-btn" class="control-btn" aria-label="Toggle Theme" title="Toggle Theme">
+          <i data-lucide="sun" class="sun-icon"></i>
+          <i data-lucide="moon" class="moon-icon"></i>
+        </button>
+
+      </div>
+    </header>
+
+    <main class="calculator-container">
+      <div class="calculator-body">
+        
+        <!-- Screen Display -->
+        <section class="display-section" aria-label="Calculator Screen">
+          <div class="memory-indicator" id="memory-indicator" style="display: none;">M</div>
+          <div class="expression-display" id="expression-display" aria-live="polite"></div>
+          <div class="input-display-wrapper">
+            <div class="input-display" id="input-display" aria-live="polite">0</div>
+          </div>
+        </section>
+
+        <!-- Dynamic Keypad Area -->
+        <section class="keypad-section" aria-label="Calculator Keypad">
+          
+          <!-- Standard Mode Keypad -->
+          <div id="keypad-standard" class="keypad-grid active">
+            <button class="key btn-function" data-action="clear" id="key-std-clear">AC</button>
+            <button class="key btn-function" data-action="backspace" id="key-std-backspace"><i data-lucide="delete"></i></button>
+            <button class="key btn-function" data-action="percent" id="key-std-percent">%</button>
+            <button class="key btn-operator" data-val="/" id="key-std-div">÷</button>
+
+            <button class="key btn-number" data-val="7">7</button>
+            <button class="key btn-number" data-val="8">8</button>
+            <button class="key btn-number" data-val="9">9</button>
+            <button class="key btn-operator" data-val="*" id="key-std-mul">×</button>
+
+            <button class="key btn-number" data-val="4">4</button>
+            <button class="key btn-number" data-val="5">5</button>
+            <button class="key btn-number" data-val="6">6</button>
+            <button class="key btn-operator" data-val="-" id="key-std-sub">−</button>
+
+            <button class="key btn-number" data-val="1">1</button>
+            <button class="key btn-number" data-val="2">2</button>
+            <button class="key btn-number" data-val="3">3</button>
+            <button class="key btn-operator" data-val="+" id="key-std-add">+</button>
+
+            <button class="key btn-number double-width" data-val="0">0</button>
+            <button class="key btn-number" data-val=".">.</button>
+            <button class="key btn-equals" data-action="calculate" id="key-std-eq">=</button>
+          </div>
+
+          <!-- Scientific Mode Keypad -->
+          <div id="keypad-scientific" class="keypad-grid">
+            <!-- Row 1: Sci Functions -->
+            <button class="key btn-sci" data-action="sci" data-val="sin(">sin</button>
+            <button class="key btn-sci" data-action="sci" data-val="cos(">cos</button>
+            <button class="key btn-sci" data-action="sci" data-val="tan(">tan</button>
+            <button class="key btn-sci" data-action="sci" data-val="deg-rad" id="sci-deg-rad">DEG</button>
+            <button class="key btn-function" data-action="clear" id="key-sci-clear">AC</button>
+            <button class="key btn-function" data-action="backspace" id="key-sci-backspace"><i data-lucide="delete"></i></button>
+
+            <!-- Row 2: Sci functions + numbers -->
+            <button class="key btn-sci" data-action="sci" data-val="ln(">ln</button>
+            <button class="key btn-sci" data-action="sci" data-val="log(">log</button>
+            <button class="key btn-sci" data-action="sci" data-val="sqrt(">√</button>
+            <button class="key btn-sci" data-action="sci" data-val="^">x<sup>y</sup></button>
+            <button class="key btn-sci" data-action="sci" data-val="!">x!</button>
+            <button class="key btn-operator" data-val="/" id="key-sci-div">÷</button>
+
+            <!-- Row 3 -->
+            <button class="key btn-sci" data-action="sci" data-val="pi">π</button>
+            <button class="key btn-sci" data-val="(">(</button>
+            <button class="key btn-sci" data-val=")">)</button>
+            <button class="key btn-number" data-val="7">7</button>
+            <button class="key btn-number" data-val="8">8</button>
+            <button class="key btn-number" data-val="9">9</button>
+
+            <!-- Row 4 -->
+            <button class="key btn-sci" data-action="sci" data-val="e">e</button>
+            <button class="key btn-sci" data-action="sci" data-val="mc">MC</button>
+            <button class="key btn-sci" data-action="sci" data-val="mr">MR</button>
+            <button class="key btn-number" data-val="4">4</button>
+            <button class="key btn-number" data-val="5">5</button>
+            <button class="key btn-number" data-val="6">6</button>
+
+            <!-- Row 5 -->
+            <button class="key btn-operator" data-val="*" id="key-sci-mul">×</button>
+            <button class="key btn-sci" data-action="sci" data-val="m+">M+</button>
+            <button class="key btn-sci" data-action="sci" data-val="m-">M-</button>
+            <button class="key btn-number" data-val="1">1</button>
+            <button class="key btn-number" data-val="2">2</button>
+            <button class="key btn-number" data-val="3">3</button>
+
+            <!-- Row 6 -->
+            <button class="key btn-operator" data-val="-" id="key-sci-sub">−</button>
+            <button class="key btn-operator" data-val="+" id="key-sci-add">+</button>
+            <button class="key btn-number" data-val="0">0</button>
+            <button class="key btn-number" data-val=".">.</button>
+            <button class="key btn-equals double-width" data-action="calculate" id="key-sci-eq">=</button>
+          </div>
+
+          <!-- Unit Converter Mode -->
+          <div id="keypad-converter" class="converter-panel">
+            <div class="converter-row">
+              <label for="converter-category">Category</label>
+              <select id="converter-category" class="converter-select">
+                <option value="length" selected>Length</option>
+                <option value="weight">Weight / Mass</option>
+                <option value="temperature">Temperature</option>
+                <option value="area">Area</option>
+                <option value="speed">Speed</option>
+              </select>
+            </div>
+
+            <div class="converter-inputs">
+              <!-- Source unit -->
+              <div class="unit-box">
+                <select id="converter-from-unit" class="converter-select"></select>
+                <input type="number" id="converter-from-value" class="converter-input" value="1" placeholder="Enter value">
+              </div>
+
+              <div class="converter-arrow">
+                <i data-lucide="arrow-right-left"></i>
+              </div>
+
+              <!-- Destination unit -->
+              <div class="unit-box">
+                <select id="converter-to-unit" class="converter-select"></select>
+                <input type="text" id="converter-to-value" class="converter-input readonly-input" readonly value="0">
+              </div>
+            </div>
+
+            <!-- Virtual Numpad for Converter Mode -->
+            <div class="converter-numpad">
+              <button class="key btn-num-conv" data-val="7">7</button>
+              <button class="key btn-num-conv" data-val="8">8</button>
+              <button class="key btn-num-conv" data-val="9">9</button>
+              <button class="key btn-fun-conv" data-action="backspace"><i data-lucide="delete"></i></button>
+
+              <button class="key btn-num-conv" data-val="4">4</button>
+              <button class="key btn-num-conv" data-val="5">5</button>
+              <button class="key btn-num-conv" data-val="6">6</button>
+              <button class="key btn-fun-conv" data-action="clear">C</button>
+
+              <button class="key btn-num-conv" data-val="1">1</button>
+              <button class="key btn-num-conv" data-val="2">2</button>
+              <button class="key btn-num-conv" data-val="3">3</button>
+              <button class="key btn-fun-conv-switch" id="conv-swap" title="Swap Units"><i data-lucide="repeat"></i></button>
+
+              <button class="key btn-num-conv double-width" data-val="0">0</button>
+              <button class="key btn-num-conv" data-val=".">.</button>
+              <button class="key btn-num-conv" data-val="-">±</button>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- History Sidebar -->
+      <aside class="history-sidebar" id="history-sidebar" aria-label="Calculation History">
+        <div class="sidebar-header">
+          <h2>History</h2>
+          <button id="clear-history-btn" class="control-btn" title="Clear All History">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="empty-history-msg">No calculations yet</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+
+  <!-- Load Scripts -->
+  <script src="calculator.js"></script>
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
